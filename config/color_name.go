@@ -3,9 +3,13 @@ package config
 // ColorName is the name of ANSI-colors
 type ColorName string
 
-func (n ColorName) String() string { return string(n) }
+func (n ColorName) String() string {
+	_ = "STUB: not implemented"
 
-// Colors
+	// Colors
+	return ""
+}
+
 const (
 	DefaultColor = ColorName("default")
 
@@ -29,24 +33,4 @@ const (
 )
 
 // ColorNames will get variations of the colors.
-func ColorNames() []ColorName {
-	return []ColorName{
-		DefaultColor,
-		Black,
-		Red,
-		Green,
-		Yellow,
-		Blue,
-		Magenta,
-		Cyan,
-		White,
-		LightBlack,
-		LightRed,
-		LightGreen,
-		LightYellow,
-		LightBlue,
-		LightMagenta,
-		LightCyan,
-		LightWhite,
-	}
-}
+func ColorNames() []ColorName { _ = "STUB: not implemented"; return nil }

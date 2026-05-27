@@ -1,7 +1,5 @@
 package config
 
-import "fmt"
-
 // LabelType is the type of line-labels
 type LabelType string
 
@@ -14,33 +12,17 @@ const (
 	LabelTypeLong = LabelType("long")
 )
 
-func (l LabelType) String() string { return string(l) }
+func (l LabelType) String() string {
+	_ = "STUB: not implemented"
 
-// MarshalJSON implements Marshaler
-func (l LabelType) MarshalJSON() ([]byte, error) {
-	return []byte(fmt.Sprintf("%q", l)), nil
+	// MarshalJSON implements Marshaler
+	return ""
 }
+
+func (l LabelType) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // UnmarshalJSON implements Unmarshaler
-func (l *LabelType) UnmarshalJSON(raw []byte) error {
-	switch str := string(raw); str {
-	case `"none"`:
-		*l = LabelTypeNone
-	case `"short"`:
-		*l = LabelTypeShort
-	case `"long"`:
-		*l = LabelTypeLong
-	default:
-		return fmt.Errorf("invalid LabelType %s", str)
-	}
-	return nil
-}
+func (l *LabelType) UnmarshalJSON(raw []byte) error { _ = "STUB: not implemented"; return nil }
 
 // LabelTypes defines the possible values of LabelType
-func LabelTypes() []LabelType {
-	return []LabelType{
-		LabelTypeNone,
-		LabelTypeShort,
-		LabelTypeLong,
-	}
-}
+func LabelTypes() []LabelType { _ = "STUB: not implemented"; return nil }

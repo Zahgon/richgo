@@ -1,8 +1,6 @@
 package test
 
 import (
-	"strings"
-
 	"github.com/kyoh86/richgo/config"
 )
 
@@ -22,60 +20,25 @@ var labelSets = map[config.LabelType]labelSet{
 	config.LabelTypeNone:  newLabelSet("", "", "", "", "", "", ""),
 }
 
-func labels() labelSet {
-	return labelSets[*config.C.LabelType]
-}
+func labels() labelSet { _ = "STUB: not implemented"; return *new(labelSet) }
 
-func maxInt(numbers ...int) int {
-	m := 0
-	for _, n := range numbers {
-		if m < n {
-			m = n
-		}
-	}
-	return m
-}
+func maxInt(numbers ...int) int { _ = "STUB: not implemented"; return 0 }
 
 func newLabelSet(suffix, build, start, pass, fail, skip, cover string) labelSet {
-	max := maxInt(
-		len(build),
-		len(start),
-		len(pass),
-		len(fail),
-		len(skip),
-		len(cover),
-	)
-
-	anonym := strings.Repeat(" ", max)
-	return labelSet{
-		build:  string((build + anonym)[:max]) + suffix,
-		start:  string((start + anonym)[:max]) + suffix,
-		pass:   string((pass + anonym)[:max]) + suffix,
-		fail:   string((fail + anonym)[:max]) + suffix,
-		skip:   string((skip + anonym)[:max]) + suffix,
-		cover:  string((cover + anonym)[:max]) + suffix,
-		anonym: anonym + suffix,
-	}
+	_ = "STUB: not implemented"
+	return *new(labelSet)
 }
 
-func (s labelSet) Build() string {
-	return s.build
-}
-func (s labelSet) Start() string {
-	return s.start
-}
-func (s labelSet) Pass() string {
-	return s.pass
-}
-func (s labelSet) Fail() string {
-	return s.fail
-}
-func (s labelSet) Skip() string {
-	return s.skip
-}
-func (s labelSet) Cover() string {
-	return s.cover
-}
-func (s labelSet) Anonym() string {
-	return s.anonym
-}
+func (s labelSet) Build() string { _ = "STUB: not implemented"; return "" }
+
+func (s labelSet) Start() string { _ = "STUB: not implemented"; return "" }
+
+func (s labelSet) Pass() string { _ = "STUB: not implemented"; return "" }
+
+func (s labelSet) Fail() string { _ = "STUB: not implemented"; return "" }
+
+func (s labelSet) Skip() string { _ = "STUB: not implemented"; return "" }
+
+func (s labelSet) Cover() string { _ = "STUB: not implemented"; return "" }
+
+func (s labelSet) Anonym() string { _ = "STUB: not implemented"; return "" }

@@ -10,15 +10,4 @@ type RegexRepl struct {
 }
 
 // Replaces string with
-func Replaces(str string, rs ...RegexRepl) string {
-	for _, r := range rs {
-		x := r.Exp
-		switch {
-		case r.Func != nil:
-			str = x.ReplaceAllStringFunc(str, r.Func)
-		default:
-			str = x.ReplaceAllString(str, r.Repl)
-		}
-	}
-	return str
-}
+func Replaces(str string, rs ...RegexRepl) string { _ = "STUB: not implemented"; return "" }

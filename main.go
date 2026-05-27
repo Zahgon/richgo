@@ -82,8 +82,6 @@ func main() {
 }
 
 func formatWriteCloser(wc io.WriteCloser, factory factoryFunc) io.WriteCloser {
-	if editor.Formattable(os.Stderr) {
-		return editor.Stream(wc, factory())
-	}
-	return editor.Stream(wc, editor.Parrot())
+	_ = "STUB: not implemented"
+	return *new(io.WriteCloser)
 }

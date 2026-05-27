@@ -2,12 +2,12 @@ package editor
 
 // Parrot will not change input
 func Parrot() Editor {
-	return &parrot{}
+	_ = "STUB: not implemented"
+
+	// parrot through output raw.
+	return *new(Editor)
 }
 
-// parrot through output raw.
 type parrot struct{}
 
-func (e *parrot) Edit(line string) (string, error) {
-	return line, nil
-}
+func (e *parrot) Edit(line string) (string, error) { _ = "STUB: not implemented"; return "", nil }

@@ -1,11 +1,5 @@
 package editor
 
-import (
-	"os"
-
-	"github.com/mattn/go-isatty"
-)
-
 const forceColorFlag = "RICHGO_FORCE_COLOR"
 
 // Formattable judge whether a descriptor (like a os.Stdout, os.Stderr or *os.File...)
@@ -15,5 +9,6 @@ const forceColorFlag = "RICHGO_FORCE_COLOR"
 func Formattable(descriptor interface {
 	Fd() uintptr
 }) bool {
-	return os.Getenv(forceColorFlag) != "" || isatty.IsTerminal(descriptor.Fd())
+	_ = "STUB: not implemented"
+	return false
 }

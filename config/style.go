@@ -41,55 +41,9 @@ type Style struct {
 }
 
 // ANSI get the ANSI string
-func (s *Style) ANSI() aec.ANSI {
-	if s == nil {
-		return emptyColor // when a prevLineStyle is not set, editor/test/test.go calls it in nil
-	}
+func (s *Style) ANSI() aec.ANSI { _ = "STUB: not implemented"; return *new(aec.ANSI) }
 
-	ansi := s.Background.B()
-	ansi = ansi.With(s.Foreground.F())
-	for _, style := range []struct {
-		flag *bool
-		ansi aec.ANSI
-	}{
-		{s.Bold, aec.Bold},
-		{s.Faint, aec.Faint},
-		{s.Italic, aec.Italic},
-		{s.Underline, aec.Underline},
-		{s.BlinkSlow, aec.BlinkSlow},
-		{s.BlinkRapid, aec.BlinkRapid},
-		{s.Inverse, aec.Inverse},
-		{s.Conceal, aec.Conceal},
-		{s.CrossOut, aec.CrossOut},
-		{s.Frame, aec.Frame},
-		{s.Encircle, aec.Encircle},
-		{s.Overline, aec.Overline},
-	} {
-		if *style.flag {
-			ansi = ansi.With(style.ansi)
-		}
-	}
-	return ansi
-}
+// when a prevLineStyle is not set, editor/test/test.go calls it in nil
 
 // Apply style To string
-func (s *Style) Apply(str string) string {
-	if s == nil {
-		return str
-	}
-
-	if s.Hide != nil && *s.Hide {
-		return ""
-	}
-
-	ansi := s.ANSI()
-	if ansi == emptyColor {
-		return str
-	}
-
-	if len(ansi.String()) == 0 {
-		return str
-	}
-
-	return aec.Apply(str, ansi)
-}
+func (s *Style) Apply(str string) string { _ = "STUB: not implemented"; return "" }

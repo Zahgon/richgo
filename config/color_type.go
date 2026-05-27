@@ -14,4 +14,4 @@ const (
 	ColorTypeName = ColorType("named")
 )
 
-func (l ColorType) String() string { return string(l) }
+func (l ColorType) String() string { _ = "STUB: not implemented"; return "" }

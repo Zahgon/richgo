@@ -1,15 +1,5 @@
 package config
 
-import (
-	"go/build"
-	"log"
-	"os"
-	"path/filepath"
-
-	"github.com/kyoh86/xdg"
-	yaml "gopkg.in/yaml.v2"
-)
-
 const (
 	// Filename is filename of configurations for this app.
 	Filename = ".richstyle"
@@ -29,94 +19,22 @@ var (
 	C Config
 )
 
-func loadableSources() []string {
-	dirs := []string{}
-
-	if dir, err := os.Getwd(); err == nil {
-		dirs = append(dirs, dir)
-	}
-
-	localOnly := os.Getenv(LocalOnlyEnvName)
-	if localOnly != "1" {
-		dirs = append(dirs, build.Default.GOPATH)
-		dirs = appendIndirect(dirs, getEnvPath("GOROOT"))
-		if xdgHome := xdg.ConfigHome(); xdgHome != "" {
-			dirs = append(dirs, xdgHome)
-		}
-		dirs = appendIndirect(dirs, getEnvPath("HOME"))
-	}
-
-	paths := make([]string, 0, len(dirs)*len(Extensions))
-	for _, d := range dirs {
-		for _, e := range Extensions {
-			paths = append(paths, filepath.Join(d, Filename+e))
-		}
-	}
-	return paths
-}
+func loadableSources() []string { _ = "STUB: not implemented"; return nil }
 
 var loadForTest func(path string) ([]byte, error)
 
-func load(path string) ([]byte, error) {
-	if loadForTest != nil {
-		return loadForTest(path)
-	}
-	return os.ReadFile(path)
-}
+func load(path string) ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // Load configurations from file
-func Load() {
-	paths := loadableSources()
-	c := &defaultConfig
-	for _, p := range paths {
-		data, err := load(p)
-		if err != nil {
-			if !os.IsNotExist(err) {
-				log.Println("error reading from", p, ": ", err)
-			}
-			continue
-		}
-		var loaded Config
-		if err := yaml.Unmarshal(data, &loaded); err != nil {
-			log.Println("error unmarshaling yaml from", p, ": ", err)
-			continue
-		}
-		c = concatConfig(&loaded, c)
-	}
-	C = *actualConfig(c)
-}
+func Load() { _ = "STUB: not implemented"; return }
 
 // Default is the default configuration
-func Default() {
-	C = *actualConfig(&defaultConfig)
-}
+func Default() { _ = "STUB: not implemented"; return }
 
-func appendIndirect(arr []string, ptr *string) []string {
-	if ptr != nil {
-		return append(arr, *ptr)
-	}
-	return arr
-}
+func appendIndirect(arr []string, ptr *string) []string { _ = "STUB: not implemented"; return nil }
 
-func getEnvPath(envName string) *string {
-	envPath := os.Getenv(envName)
-	if envPath == "" {
-		return nil
-	}
-	if isDir(envPath) {
-		return &envPath
-	}
-	return nil
-}
+func getEnvPath(envName string) *string { _ = "STUB: not implemented"; return nil }
 
 var isDirForTest func(path string) bool
 
-func isDir(path string) bool {
-	if isDirForTest != nil {
-		return isDirForTest(path)
-	}
-	if stat, err := os.Stat(path); err == nil && stat.IsDir() {
-		return true
-	}
-	return false
-}
+func isDir(path string) bool { _ = "STUB: not implemented"; return false }
